@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TAtto shop | Get started</title>
+  <link rel="stylesheet" href="../css/front.css">
+</head>
+<body>
+  <div class="main-box">
+    <div class="int-box">
+         <div class="txt">
+            <div class="welcome text-item">
+              <span class="eyebrow">TATTO SHOP · LET'S BEGIN</span>
+              <strong>Welcome to TAtto shop! Make it yours.</strong>
+            </div>
+            <form class="nickname-form" id="nickname-form">
+              <label class="text-item" for="nickname">Pick a nickname that feels like you</label>
+              <input
+                class="nickname-input"
+                id="nickname"
+                name="nickname"
+                type="text"
+                maxlength="24"
+                autocomplete="nickname"
+                placeholder="Your nickname"
+                required
+              >
+              <button class="nickname-button" type="submit">Save my nickname</button>
+              <p class="save-message" id="save-message" role="status" aria-live="polite"></p>
+            </form>
+            <a class="nickname-button avatar-page-link" href="avatars.html">Choose your avatar</a>
+            <a class="nickname-button avatar-page-link lobby-page-link" href="main.html">Enter TAtto shop</a>
+         </div>
+    </div>
+  </div>
+  <script src="../javascript/front.js" defer></script>
+</body>
+</html>

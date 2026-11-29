@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f8ff">
+  <title>TAtto shop | Your lobby</title>
+  <link rel="stylesheet" href="../css/main-Styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="main.html" aria-label="TAtto shop home">
+      <span class="brand-mark" aria-hidden="true">T</span>
+      <span>TAtto <strong>shop</strong></span>
+    </a>
+
+    <nav class="main-nav" aria-label="Main navigation">
+      <a class="nav-link active" href="#lobby">Lobby</a>
+      <a class="nav-link" href="#shop">Shop</a>
+    </nav>
+
+    <div class="header-actions">
+      <details class="cart-menu" id="cart-menu">
+        <summary class="cart-trigger">
+          <span>Cart</span>
+          <span class="cart-count" id="cart-count">0</span>
+        </summary>
+        <div class="cart-panel">
+          <h2>Your cart</h2>
+          <ul class="cart-items" id="cart-items"></ul>
+          <p class="cart-empty" id="cart-empty">Your cart is empty. Find a design you love!</p>
+          <div class="cart-total-row">
+            <span>Subtotal</span>
+            <strong id="cart-total">$0.00</strong>
+          </div>
+          <button class="checkout-button" id="checkout-button" type="button">Buy now</button>
+          <p class="cart-message" id="cart-message" role="status" aria-live="polite"></p>
+          <p class="cart-note">Demo checkout only. No payment is processed.</p>
+        </div>
+      </details>
+
+      <details class="music-menu">
+        <summary class="music-trigger">
+          <span aria-hidden="true">♫</span>
+          <span>Music credits</span>
+        </summary>
+        <div class="music-panel">
+          <p class="music-title">“Duvet” — Boa</p>
+          <p class="music-credit">YouTube credit: <a href="https://www.youtube.com/@IIX89" target="_blank" rel="noopener noreferrer">backseatlover1</a></p>
+          <audio id="lobby-music" loop preload="none" aria-label="Lobby music: Duvet by Boa">
+            <source src="../sounds/Duvet%20-%20Boa%20-%20%28best%20part%20loop%29.mp3" type="audio/mpeg">
+            Your browser does not support audio playback.
+          </audio>
+          <button class="music-toggle" id="music-toggle" type="button" aria-pressed="false">Play music</button>
+          <label class="music-volume-control" for="music-volume">
+            <span>Volume <output id="music-volume-value" for="music-volume">35%</output></span>
+            <input id="music-volume" type="range" min="0" max="1" step="0.05" value="0.35">
+          </label>
+          <p class="music-message" id="music-message" role="status" aria-live="polite"></p>
+        </div>
+      </details>
+
+      <details class="settings-menu">
+        <summary class="settings-trigger">
+          <span aria-hidden="true">⚙</span>
+          <span>Settings</span>
+        </summary>
+        <form class="settings-panel" id="settings-form">
+          <h2>Make it yours</h2>
+          <label class="setting-control">
+            <span>Color theme</span>
+            <select id="theme-setting" name="theme">
+              <option value="light">Light</option>
+              <option value="dark">Dark</option>
+            </select>
+          </label>
+          <label class="setting-control">
+            <span>Text size <output id="text-size-value" for="text-size-setting">100%</output></span>
+            <input id="text-size-setting" name="text-size" type="range" min="90" max="120" step="5" value="100">
+          </label>
+          <label class="setting-checkbox">
+            <input id="motion-setting" name="reduced-motion" type="checkbox">
+            <span>Reduce animations</span>
+          </label>
+          <p class="settings-message" id="settings-message" role="status" aria-live="polite"></p>
+        </form>
+      </details>
+
+      <a class="user-chip" href="front.html" aria-label="Edit your profile">
+        <img id="header-avatar" src="../images/avatar/robot.jpg" alt="">
+        <span id="header-username">Guest</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="lobby" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">YOUR TATTOO, YOUR STYLE</p>
+        <h1 id="hero-title">Welcome to TAtto shop, <span id="welcome-name">Guest</span>!</h1>
+        <p class="hero-description">Explore tattoo ideas, discover designs by placement, and make your TAtto shop experience your own.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#shop">Browse tattoo placements <span aria-hidden="true">→</span></a>
+          <a class="button button-quiet" href="avatars.html">Change your profile avatar</a>
+        </div>
+      </div>
+      <aside class="profile-card" aria-label="Your profile">
+        <div class="profile-avatar-wrap">
+          <img id="profile-avatar" src="../images/avatar/robot.jpg" alt="">
+          <span class="online-dot" aria-label="Online"></span>
+        </div>
+        <p class="profile-caption">YOUR TATTO SHOP PROFILE</p>
+        <h2 id="profile-name">Guest</h2>
+        <a href="front.html" class="profile-edit">Edit nickname <span aria-hidden="true">↗</span></a>
+      </aside>
+      <div class="hero-sparkle sparkle-one" aria-hidden="true">✦</div>
+      <div class="hero-sparkle sparkle-two" aria-hidden="true">✧</div>
+    </section>
+
+    <section class="parts-section" id="shop" aria-labelledby="parts-title">
+      <div class="parts-heading">
+        <p class="eyebrow">FIND YOUR NEXT INK</p>
+        <h2 id="parts-title">Explore tattoos by placement</h2>
+        <p>Choose where you want your tattoo and explore ideas for that area.</p>
+      </div>
+      <div class="parts-grid">
+        <button class="part-card part-head" type="button" data-category="Head">
+          <span class="part-card-top">
+            <span class="part-icon" aria-hidden="true">01</span>
+            <span class="part-hint">PICK ME</span>
+          </span>
+          <h3>Head</h3>
+          <p>Tattoo ideas for the head</p>
+          <span class="part-action">Explore head tattoos <span aria-hidden="true">↗</span></span>
+        </button>
+        <button class="part-card part-back" type="button" data-category="Back">
+          <span class="part-card-top">
+            <span class="part-icon" aria-hidden="true">02</span>
+            <span class="part-hint">PICK ME</span>
+          </span>
+          <h3>Back</h3>
+          <p>Design inspiration for your back</p>
+          <span class="part-action">Explore back tattoos <span aria-hidden="true">↗</span></span>
+        </button>
+        <button class="part-card part-torso" type="button" data-category="Torso">
+          <span class="part-card-top">
+            <span class="part-icon" aria-hidden="true">03</span>
+            <span class="part-hint">PICK ME</span>
+          </span>
+          <h3>Torso</h3>
+          <p>Ideas for your chest and torso</p>
+          <span class="part-action">Explore torso tattoos <span aria-hidden="true">↗</span></span>
+        </button>
+        <button class="part-card part-hands" type="button" data-category="Hands">
+          <span class="part-card-top">
+            <span class="part-icon" aria-hidden="true">04</span>
+            <span class="part-hint">PICK ME</span>
+          </span>
+          <h3>Hands</h3>
+          <p>Ink ideas made for your hands</p>
+          <span class="part-action">Explore hand tattoos <span aria-hidden="true">↗</span></span>
+        </button>
+        <button class="part-card part-lower" type="button" data-category="Lower parts">
+          <span class="part-card-top">
+            <span class="part-icon" aria-hidden="true">05</span>
+            <span class="part-hint">PICK ME</span>
+          </span>
+          <h3>Lower Parts</h3>
+          <p>Explore leg and lower-body tattoos</p>
+          <span class="part-action">Explore lower-body tattoos <span aria-hidden="true">↗</span></span>
+        </button>
+      </div>
+      <section class="tattoo-gallery" id="tattoo-gallery" aria-labelledby="tattoo-gallery-title" hidden>
+        <h3 id="tattoo-gallery-title"></h3>
+        <p class="sample-price-note">Sample prices in USD</p>
+        <div class="tattoo-image-grid" id="tattoo-image-grid"></div>
+      </section>
+      <p class="category-message" id="category-message" role="status" aria-live="polite">Tap a placement to start imagining your next tattoo.</p>
+    </section>
+
+  </main>
+
+  <dialog class="image-viewer" id="image-viewer" aria-label="Enlarged tattoo image">
+    <button class="image-viewer-close" id="image-viewer-close" type="button" aria-label="Close enlarged image">×</button>
+    <img id="image-viewer-image" src="" alt="">
+    <p id="image-viewer-caption"></p>
+  </dialog>
+
+  <footer class="site-footer">
+    <a class="brand footer-brand" href="main.html">
+      <span class="brand-mark" aria-hidden="true">T</span>
+      <span>TAtto <strong>shop</strong></span>
+    </a>
+    <p>A little more you, every time.</p>
+  </footer>
+
+  <script src="../javascript/main.js" defer></script>
+</body>
+</html>

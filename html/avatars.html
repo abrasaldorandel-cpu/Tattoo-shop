@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Choose your avatar</title>
+  <link rel="stylesheet" href="../css/front.css">
+</head>
+<body>
+  <main class="avatar-page">
+    <header class="avatar-page-header">
+      <a class="avatar-back-link" href="front.html">Back to setup</a>
+      <h1>Choose your avatar</h1>
+      <p>Pick the character that feels most like you. Your choice will be saved for the main lobby.</p>
+    </header>
+
+    <section class="avatar-gallery" aria-label="Available avatars">
+      <label class="avatar-option">
+        <input class="avatar-radio" type="radio" name="avatar" value="robot.jpg">
+        <span class="avatar-card">
+          <img src="../images/avatar/robot.jpg" alt="">
+          <span>Robot</span>
+        </span>
+      </label>
+      <label class="avatar-option">
+        <input class="avatar-radio" type="radio" name="avatar" value="pig.jpg">
+        <span class="avatar-card">
+          <img src="../images/avatar/pig.jpg" alt="">
+          <span>Pig</span>
+        </span>
+      </label>
+      <label class="avatar-option">
+        <input class="avatar-radio" type="radio" name="avatar" value="pig2.jpg">
+        <span class="avatar-card">
+          <img src="../images/avatar/pig2.jpg" alt="">
+          <span>Pig 2</span>
+        </span>
+      </label>
+      <label class="avatar-option">
+        <input class="avatar-radio" type="radio" name="avatar" value="horse.jpg">
+        <span class="avatar-card">
+          <img src="../images/avatar/horse.jpg" alt="">
+          <span>Horse</span>
+        </span>
+      </label>
+      <label class="avatar-option">
+        <input class="avatar-radio" type="radio" name="avatar" value="dragon.jpg">
+        <span class="avatar-card">
+          <img src="../images/avatar/dragon.jpg" alt="">
+          <span>Dragon</span>
+        </span>
+      </label>
+      <label class="avatar-option">
+        <input class="avatar-radio" type="radio" name="avatar" value="dog.jpg">
+        <span class="avatar-card">
+          <img src="../images/avatar/dog.jpg" alt="">
+          <span>Dog</span>
+        </span>
+      </label>
+      <label class="avatar-option">
+        <input class="avatar-radio" type="radio" name="avatar" value="cat.jpg">
+        <span class="avatar-card">
+          <img src="../images/avatar/cat.jpg" alt="">
+          <span>Cat</span>
+        </span>
+      </label>
+    </section>
+
+    <p class="avatar-save-message" id="avatar-message" role="status" aria-live="polite"></p>
+    <a class="avatar-enter-link" href="main.html">Enter TAtto shop</a>
+  </main>
+  <script src="../javascript/front.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,253 @@
+*
+{
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body{
+  min-height: 100vh;
+  background: linear-gradient(135deg in oklch, #0061ff 0%, #60efff 100%);
+}
+a{
+  text-decoration: none;
+  color:azure;
+  font-family: 12rem;
+}
+a:hover{
+  transform: scale(1.2);
+}
+.main-box{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 16px;
+  box-shadow: 0 10px 20px -5px rgba(0, 97, 255, 0.35);
+
+}
+.int-box{
+  background: linear-gradient(145deg, #ffffff 0%, #effaff 100%);
+  width: min(400px, 100%);
+  min-height: 500px;
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  border: 3px solid rgba(255, 255, 255, 0.9);
+  border-radius: 24px;
+  box-shadow: 0 24px 50px rgba(0, 97, 255, 0.25);
+}
+.txt{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  width: 100%;
+  max-width: 280px;
+  margin: 0 auto;
+  gap: 18px;
+  padding: 20px;
+}
+.text-item{
+  width: 100%;
+  max-width: 100%;
+  padding: 12px 16px;
+  text-align: center;
+  background: #dff4ff;
+  color: #12578a;
+  border-radius: 16px;
+  font-family: "Comic Sans MS", "Trebuchet MS", cursive, sans-serif;
+  font-size: clamp(12px, 2vw, 16px);
+  font-weight: 700;
+  border: 2px solid rgba(0, 97, 255, 0.12);
+  box-shadow: 0 8px 18px rgba(0, 97, 255, 0.12);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+.avatar-grid{
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.avatar-option{
+  position: relative;
+  min-width: 0;
+  cursor: pointer;
+}
+.avatar-radio{
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.avatar-card{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 8px;
+  background: #dff4ff;
+  color: #12578a;
+  border: 2px solid rgba(0, 97, 255, 0.12);
+  border-radius: 12px;
+  font: 700 12px "Trebuchet MS", sans-serif;
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+.avatar-card img{
+  display: block;
+  width: 56px;
+  height: 56px;
+  max-width: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+.avatar-option:hover .avatar-card{
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px rgba(0, 97, 255, 0.16);
+}
+.avatar-radio:checked + .avatar-card{
+  border-color: #0061ff;
+  box-shadow: 0 0 0 3px rgba(0, 97, 255, 0.18);
+}
+.avatar-radio:focus-visible + .avatar-card{
+  outline: 3px solid #ffbf47;
+  outline-offset: 2px;
+}
+.avatar-page{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  min-height: 100vh;
+  padding: 32px 16px;
+}
+.avatar-page-header{
+  width: min(900px, 100%);
+  color: #ffffff;
+  text-align: center;
+  font-family: "Trebuchet MS", sans-serif;
+}
+.avatar-page-header h1{
+  margin: 20px 0 8px;
+  font-size: clamp(28px, 6vw, 44px);
+}
+.avatar-page-header p{
+  font-size: 16px;
+  line-height: 1.5;
+}
+.avatar-back-link{
+  display: inline-block;
+  padding: 10px 16px;
+  color: #ffffff;
+  background: rgba(0, 50, 130, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 999px;
+  font: 700 14px "Trebuchet MS", sans-serif;
+}
+.avatar-gallery{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 16px;
+  width: min(900px, 100%);
+  padding: 24px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  border-radius: 24px;
+  box-shadow: 0 24px 50px rgba(0, 50, 130, 0.22);
+}
+.avatar-gallery .avatar-card{
+  min-height: 150px;
+  justify-content: center;
+  gap: 12px;
+  font-size: 15px;
+}
+.avatar-gallery .avatar-card img{
+  width: 96px;
+  height: 96px;
+}
+.avatar-save-message{
+  min-height: 1.5em;
+  color: #ffffff;
+  text-align: center;
+  font: 700 16px "Trebuchet MS", sans-serif;
+}
+.avatar-enter-link{
+  display: inline-block;
+  padding: 12px 20px;
+  color: #244bc4;
+  background: #ffffff;
+  border-radius: 12px;
+  font: 700 15px "Trebuchet MS", sans-serif;
+}
+.text-item:hover{
+  transform: translateY(-4px) scale(1.04);
+  box-shadow: 0 12px 24px rgba(0, 97, 255, 0.22);
+}
+.nickname-form{
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+}
+.nickname-input,
+.nickname-button{
+  width: 100%;
+  min-width: 0;
+  padding: 12px;
+  border: 2px solid rgba(0, 97, 255, 0.18);
+  border-radius: 12px;
+  font: inherit;
+}
+.nickname-input{
+  color: #12578a;
+  background: #ffffff;
+}
+.nickname-input:focus-visible,
+.nickname-button:focus-visible{
+  outline: 3px solid #ffbf47;
+  outline-offset: 2px;
+}
+.nickname-button{
+  display: block;
+  color: #ffffff;
+  background: #0061ff;
+  border-color: #0061ff;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 180ms ease, transform 180ms ease;
+}
+.avatar-page-link{
+  text-align: center;
+  font-family: "Trebuchet MS", sans-serif;
+}
+.nickname-button:hover{
+  background: #004dcc;
+  transform: translateY(-2px);
+}
+.save-message{
+  min-height: 1.2em;
+  color: #12578a;
+  font: 600 12px/1.4 "Trebuchet MS", sans-serif;
+  text-align: center;
+}
+.welcome{
+  width: 100%;
+  padding: 18px 12px;
+  background: linear-gradient(135deg, #0061ff, #2ec7d6);
+  color: #ffffff;
+  border: 0;
+  box-shadow: 0 12px 24px rgba(0, 97, 255, 0.28);
+}
+.welcome strong{
+  display: block;
+  margin-top: 6px;
+  font-size: clamp(16px, 3vw, 22px);
+  line-height: 1.15;
+}
+.eyebrow{
+  display: inline-block;
+  padding: 4px 8px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+}
