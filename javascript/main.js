@@ -16,7 +16,6 @@ const textSizeSetting = document.querySelector("#text-size-setting");
 const textSizeValue = document.querySelector("#text-size-value");
 const motionSetting = document.querySelector("#motion-setting");
 const settingsMessage = document.querySelector("#settings-message");
-const partCards = document.querySelectorAll(".part-card");
 const categoryMessage = document.querySelector("#category-message");
 const tattooGallery = document.querySelector("#tattoo-gallery");
 const tattooGalleryTitle = document.querySelector("#tattoo-gallery-title");
@@ -320,105 +319,86 @@ if (motionSetting instanceof HTMLInputElement) {
   motionSetting.addEventListener("change", saveSettings);
 }
 
-partCards.forEach((card) => {
-  if (card instanceof HTMLButtonElement) {
-    card.addEventListener("click", () => {
-      partCards.forEach((partCard) => {
-        partCard.classList.toggle("is-selected", partCard === card);
+if (
+  tattooGallery instanceof HTMLElement &&
+  tattooGalleryTitle instanceof HTMLElement &&
+  tattooImageGrid instanceof HTMLElement
+) {
+  const category = new URLSearchParams(window.location.search).get("category");
+  const isCategory = category !== null &&
+    Object.prototype.hasOwnProperty.call(tattooDesigns, category);
+
+  if (!isCategory) {
+    tattooGalleryTitle.textContent = "Choose a tattoo placement";
+    if (categoryMessage instanceof HTMLElement) {
+      categoryMessage.textContent = "That placement could not be found. Go back and choose a placement to browse designs.";
+    }
+  } else {
+    const designs = tattooDesigns[category];
+    tattooGalleryTitle.textContent = `${category} tattoo designs`;
+
+    designs.forEach((design) => {
+      const figure = document.createElement("figure");
+      figure.className = "tattoo-design";
+
+      const image = document.createElement("img");
+      image.src = `../images/tattoo/${design.folder}/${design.file}`;
+      image.alt = design.label;
+      image.loading = "lazy";
+
+      const previewButton = document.createElement("button");
+      previewButton.className = "tattoo-design-preview";
+      previewButton.type = "button";
+      previewButton.setAttribute("aria-label", `View ${design.label} enlarged`);
+      previewButton.append(image);
+      previewButton.addEventListener("click", () => {
+        if (
+          imageViewer instanceof HTMLDialogElement &&
+          imageViewerImage instanceof HTMLImageElement &&
+          imageViewerCaption instanceof HTMLElement
+        ) {
+          imageViewerImage.src = image.src;
+          imageViewerImage.alt = design.label;
+          imageViewerCaption.textContent = design.label;
+          imageViewer.showModal();
+        }
       });
 
-      const category = card.dataset.category;
-      const designs = category ? tattooDesigns[category] : undefined;
+      const designName = document.createElement("span");
+      designName.className = "tattoo-design-name";
+      designName.textContent = design.label;
+      const productInfo = document.createElement("div");
+      productInfo.className = "tattoo-product-info";
+      const price = document.createElement("strong");
+      price.className = "tattoo-price";
+      price.textContent = formatPrice(design.price);
+      productInfo.append(designName, price);
 
-      if (!category || !designs) {
-        return;
-      }
+      const productActions = document.createElement("div");
+      productActions.className = "tattoo-product-actions";
+      const addButton = document.createElement("button");
+      addButton.className = "add-to-cart";
+      addButton.type = "button";
+      addButton.textContent = "Add to cart";
+      addButton.addEventListener("click", () => addToCart(design.id, false));
+      const buyButton = document.createElement("button");
+      buyButton.className = "buy-now";
+      buyButton.type = "button";
+      buyButton.textContent = "Buy now";
+      buyButton.addEventListener("click", () => addToCart(design.id, true));
+      productActions.append(addButton, buyButton);
 
-      if (designs.length === 0) {
-        if (tattooGallery instanceof HTMLElement) {
-          tattooGallery.hidden = true;
-        }
-        if (categoryMessage instanceof HTMLElement) {
-          categoryMessage.textContent = "Head tattoo designs are coming soon. Try another placement for now!";
-        }
-        return;
-      }
-
-      if (
-        tattooGallery instanceof HTMLElement &&
-        tattooGalleryTitle instanceof HTMLElement &&
-        tattooImageGrid instanceof HTMLElement
-      ) {
-        tattooGalleryTitle.textContent = `${category} tattoo designs`;
-        const priceNote = tattooGallery.querySelector(".sample-price-note");
-        if (priceNote instanceof HTMLElement) {
-          priceNote.textContent = "Sample prices in USD";
-        }
-        tattooImageGrid.replaceChildren();
-
-        designs.forEach((design) => {
-          const figure = document.createElement("figure");
-          figure.className = "tattoo-design";
-
-          const image = document.createElement("img");
-          image.src = `../images/tattoo/${design.folder}/${design.file}`;
-          image.alt = design.label;
-          image.loading = "lazy";
-
-          const previewButton = document.createElement("button");
-          previewButton.className = "tattoo-design-preview";
-          previewButton.type = "button";
-          previewButton.setAttribute("aria-label", `View ${design.label} enlarged`);
-          previewButton.append(image);
-          previewButton.addEventListener("click", () => {
-            if (
-              imageViewer instanceof HTMLDialogElement &&
-              imageViewerImage instanceof HTMLImageElement &&
-              imageViewerCaption instanceof HTMLElement
-            ) {
-              imageViewerImage.src = image.src;
-              imageViewerImage.alt = design.label;
-              imageViewerCaption.textContent = design.label;
-              imageViewer.showModal();
-            }
-          });
-
-          const designName = document.createElement("span");
-          designName.className = "tattoo-design-name";
-          designName.textContent = design.label;
-          const productInfo = document.createElement("div");
-          productInfo.className = "tattoo-product-info";
-          const price = document.createElement("strong");
-          price.className = "tattoo-price";
-          price.textContent = formatPrice(design.price);
-          productInfo.append(designName, price);
-
-          const productActions = document.createElement("div");
-          productActions.className = "tattoo-product-actions";
-          const addButton = document.createElement("button");
-          addButton.className = "add-to-cart";
-          addButton.type = "button";
-          addButton.textContent = "Add to cart";
-          addButton.addEventListener("click", () => addToCart(design.id, false));
-          const buyButton = document.createElement("button");
-          buyButton.className = "buy-now";
-          buyButton.type = "button";
-          buyButton.textContent = "Buy now";
-          buyButton.addEventListener("click", () => addToCart(design.id, true));
-          productActions.append(addButton, buyButton);
-
-          figure.append(previewButton, productInfo, productActions);
-          tattooImageGrid.append(figure);
-        });
-
-        tattooGallery.hidden = false;
-        if (categoryMessage instanceof HTMLElement) {
-          categoryMessage.textContent = `Great choice! Here are your ${category.toLowerCase()} tattoo designs.`;
-        }
-      }
+      figure.append(previewButton, productInfo, productActions);
+      tattooImageGrid.append(figure);
     });
+
+    if (categoryMessage instanceof HTMLElement) {
+      categoryMessage.textContent = designs.length > 0
+        ? `Great choice! Here are your ${category.toLowerCase()} tattoo designs.`
+        : `${category} tattoo designs are coming soon. Try another placement for now!`;
+    }
   }
-});
+}
 
 if (checkoutButton instanceof HTMLButtonElement) {
   checkoutButton.addEventListener("click", () => {

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f8ff">
+  <title>TAtto shop | Tattoo designs</title>
+  <link rel="stylesheet" href="../css/main-Styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="main.html" aria-label="TAtto shop home">
+      <span class="brand-mark" aria-hidden="true">T</span>
+      <span>TAtto <strong>shop</strong></span>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a class="nav-link" href="main.html#lobby">Lobby</a>
+      <a class="nav-link active" href="main.html#shop">Shop</a>
+    </nav>
+    <div class="header-actions">
+      <details class="cart-menu" id="cart-menu">
+        <summary class="cart-trigger">
+          <span>Cart</span>
+          <span class="cart-count" id="cart-count">0</span>
+        </summary>
+        <div class="cart-panel">
+          <h2>Your cart</h2>
+          <ul class="cart-items" id="cart-items"></ul>
+          <p class="cart-empty" id="cart-empty">Your cart is empty. Find a design you love!</p>
+          <div class="cart-total-row">
+            <span>Subtotal</span>
+            <strong id="cart-total">$0.00</strong>
+          </div>
+          <button class="checkout-button" id="checkout-button" type="button">Buy now</button>
+          <p class="cart-message" id="cart-message" role="status" aria-live="polite"></p>
+          <p class="cart-note">Demo checkout only. No payment is processed.</p>
+        </div>
+      </details>
+    </div>
+  </header>
+
+  <main>
+    <section class="parts-section product-page" aria-labelledby="tattoo-gallery-title">
+      <a class="product-back-link" href="main.html#shop">← Back to placements</a>
+      <section class="tattoo-gallery" id="tattoo-gallery" aria-labelledby="tattoo-gallery-title">
+        <h1 id="tattoo-gallery-title">Tattoo designs</h1>
+        <p class="sample-price-note">Sample prices in USD</p>
+        <div class="tattoo-image-grid" id="tattoo-image-grid"></div>
+        <p class="category-message" id="category-message" role="status" aria-live="polite"></p>
+      </section>
+    </section>
+  </main>
+
+  <dialog class="image-viewer" id="image-viewer" aria-label="Enlarged tattoo image">
+    <button class="image-viewer-close" id="image-viewer-close" type="button" aria-label="Close enlarged image">×</button>
+    <img id="image-viewer-image" src="" alt="">
+    <p id="image-viewer-caption"></p>
+  </dialog>
+
+  <footer class="site-footer">
+    <a class="brand footer-brand" href="main.html">
+      <span class="brand-mark" aria-hidden="true">T</span>
+      <span>TAtto <strong>shop</strong></span>
+    </a>
+    <p>A little more you, every time.</p>
+  </footer>
+
+  <script src="../javascript/main.js" defer></script>
+</body>
+</html>

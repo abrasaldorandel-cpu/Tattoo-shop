@@ -606,7 +606,6 @@ main{
   border: 1px solid color-mix(in srgb, var(--category-accent) 24%, var(--line));
   border-radius: 20px;
   box-shadow: 0 10px 24px rgba(37, 62, 115, 0.06);
-  cursor: pointer;
   font-family: inherit;
   text-align: left;
   transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
@@ -713,6 +712,20 @@ main{
   font-size: 0.9rem;
   font-weight: 700;
   text-align: center;
+}
+.product-page{
+  min-height: 60vh;
+}
+.product-back-link{
+  display: inline-flex;
+  margin-bottom: 4px;
+  color: var(--brand);
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+.product-back-link:hover{
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .part-head{
   --category-accent: #bb761d;
