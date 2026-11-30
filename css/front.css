@@ -6,35 +6,34 @@
 }
 body{
   min-height: 100vh;
-  background: linear-gradient(135deg in oklch, #0061ff 0%, #60efff 100%);
+  background:
+    radial-gradient(circle at 15% 15%, rgba(96, 239, 255, 0.24), transparent 22rem),
+    linear-gradient(135deg, #315ee8 0%, #4b83df 55%, #75bfd2 100%);
+  color: #17203a;
+  font-family: "Trebuchet MS", Arial, sans-serif;
 }
 a{
   text-decoration: none;
-  color:azure;
-  font-family: 12rem;
-}
-a:hover{
-  transform: scale(1.2);
+  color: inherit;
 }
 .main-box{
   display: flex;
   justify-content: center;
   align-items: center;
   min-height: 100vh;
-  padding: 16px;
-  box-shadow: 0 10px 20px -5px rgba(0, 97, 255, 0.35);
+  padding: 24px;
 
 }
 .int-box{
   background: linear-gradient(145deg, #ffffff 0%, #effaff 100%);
-  width: min(400px, 100%);
-  min-height: 500px;
-  padding: 24px;
+  width: min(420px, 100%);
+  min-height: 520px;
+  padding: 28px;
   display: flex;
   align-items: center;
   border: 3px solid rgba(255, 255, 255, 0.9);
   border-radius: 24px;
-  box-shadow: 0 24px 50px rgba(0, 97, 255, 0.25);
+  box-shadow: 0 24px 60px rgba(20, 55, 120, 0.24);
 }
 .txt{
   display: flex;
@@ -42,25 +41,25 @@ a:hover{
   align-items: center;
   flex-direction: column;
   width: 100%;
-  max-width: 280px;
+  max-width: 310px;
   margin: 0 auto;
-  gap: 18px;
-  padding: 20px;
+  gap: 16px;
+  padding: 10px 0;
 }
 .text-item{
   width: 100%;
   max-width: 100%;
-  padding: 12px 16px;
+  padding: 12px 14px;
   text-align: center;
   background: #dff4ff;
   color: #12578a;
   border-radius: 16px;
-  font-family: "Comic Sans MS", "Trebuchet MS", cursive, sans-serif;
-  font-size: clamp(12px, 2vw, 16px);
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  font-size: 14px;
   font-weight: 700;
   border: 2px solid rgba(0, 97, 255, 0.12);
   box-shadow: 0 8px 18px rgba(0, 97, 255, 0.12);
-  transition: transform 180ms ease, box-shadow 180ms ease;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
 }
 .avatar-grid{
   display: grid;
@@ -178,8 +177,8 @@ a:hover{
   font: 700 15px "Trebuchet MS", sans-serif;
 }
 .text-item:hover{
-  transform: translateY(-4px) scale(1.04);
-  box-shadow: 0 12px 24px rgba(0, 97, 255, 0.22);
+  border-color: rgba(49, 94, 232, 0.28);
+  box-shadow: 0 10px 22px rgba(0, 97, 255, 0.16);
 }
 .nickname-form{
   display: flex;
@@ -192,14 +191,23 @@ a:hover{
 .nickname-button{
   width: 100%;
   min-width: 0;
-  padding: 12px;
-  border: 2px solid rgba(0, 97, 255, 0.18);
-  border-radius: 12px;
+  padding: 13px 14px;
+  border: 2px solid rgba(49, 94, 232, 0.16);
+  border-radius: 10px;
   font: inherit;
 }
 .nickname-input{
-  color: #12578a;
+  height: 48px;
+  color: #17203a;
   background: #ffffff;
+}
+.nickname-input::placeholder{
+  color: #8b96aa;
+}
+.nickname-input:focus-visible{
+  border-color: #315ee8;
+  box-shadow: 0 0 0 4px rgba(49, 94, 232, 0.12);
+  outline: none;
 }
 .nickname-input:focus-visible,
 .nickname-button:focus-visible{
@@ -208,40 +216,42 @@ a:hover{
 }
 .nickname-button{
   display: block;
+  height: 48px;
   color: #ffffff;
-  background: #0061ff;
-  border-color: #0061ff;
-  font-weight: 700;
+  background: #315ee8;
+  border-color: #315ee8;
+  font-weight: 800;
   cursor: pointer;
-  transition: background 180ms ease, transform 180ms ease;
+  transition: background 180ms ease, transform 180ms ease, box-shadow 180ms ease;
 }
 .avatar-page-link{
   text-align: center;
   font-family: "Trebuchet MS", sans-serif;
 }
 .nickname-button:hover{
-  background: #004dcc;
+  background: #244bc4;
+  box-shadow: 0 8px 18px rgba(49, 94, 232, 0.22);
   transform: translateY(-2px);
 }
 .save-message{
   min-height: 1.2em;
   color: #12578a;
-  font: 600 12px/1.4 "Trebuchet MS", sans-serif;
+  font: 700 12px/1.4 "Trebuchet MS", sans-serif;
   text-align: center;
 }
 .welcome{
   width: 100%;
-  padding: 18px 12px;
-  background: linear-gradient(135deg, #0061ff, #2ec7d6);
+  padding: 20px 16px;
+  background: linear-gradient(135deg, #315ee8, #1f72aa);
   color: #ffffff;
   border: 0;
-  box-shadow: 0 12px 24px rgba(0, 97, 255, 0.28);
+  box-shadow: 0 12px 24px rgba(49, 94, 232, 0.22);
 }
 .welcome strong{
   display: block;
-  margin-top: 6px;
-  font-size: clamp(16px, 3vw, 22px);
-  line-height: 1.15;
+  margin-top: 8px;
+  font-size: clamp(18px, 4vw, 22px);
+  line-height: 1.25;
 }
 .eyebrow{
   display: inline-block;
@@ -250,4 +260,17 @@ a:hover{
   border-radius: 999px;
   font-size: 10px;
   letter-spacing: 0.14em;
+}
+
+@media (max-width: 480px){
+  .main-box{
+    padding: 12px;
+  }
+  .int-box{
+    min-height: 0;
+    padding: 18px;
+  }
+  .txt{
+    max-width: 320px;
+  }
 }
