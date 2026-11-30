@@ -3,37 +3,72 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TAtto shop | Get started</title>
+  <meta name="theme-color" content="#171f35">
+  <title>Tattoo Shop | Get started</title>
   <link rel="stylesheet" href="../css/front.css">
 </head>
-<body>
-  <div class="main-box">
-    <div class="int-box">
-         <div class="txt">
-            <div class="welcome text-item">
-              <span class="eyebrow">TATTO SHOP · LET'S BEGIN</span>
-              <strong>Welcome to TAtto shop! Make it yours.</strong>
-            </div>
-            <form class="nickname-form" id="nickname-form">
-              <label class="text-item" for="nickname">Pick a nickname that feels like you</label>
-              <input
-                class="nickname-input"
-                id="nickname"
-                name="nickname"
-                type="text"
-                maxlength="24"
-                autocomplete="nickname"
-                placeholder="Your nickname"
-                required
-              >
-              <button class="nickname-button" type="submit">Save my nickname</button>
-              <p class="save-message" id="save-message" role="status" aria-live="polite"></p>
-            </form>
-            <a class="nickname-button avatar-page-link" href="avatars.html">Choose your avatar</a>
-            <a class="nickname-button avatar-page-link lobby-page-link" href="main.html">Enter TAtto shop</a>
-         </div>
-    </div>
-  </div>
+<body class="setup-page">
+  <main class="setup-shell">
+    <section class="setup-showcase" aria-label="Tattoo Shop introduction">
+      <a class="setup-brand" href="front.html" aria-label="Tattoo Shop home">
+        <span class="setup-brand-mark" aria-hidden="true">T</span>
+        <span>Tattoo <strong>Shop</strong></span>
+      </a>
+
+      <div class="showcase-copy">
+        <p class="showcase-kicker">YOUR NEXT INK STARTS HERE</p>
+        <h1>Find a style that feels completely yours.</h1>
+        <p>Explore placements, save your favorites, and create a profile that makes the shop feel personal.</p>
+      </div>
+
+      <div class="needle-art" aria-hidden="true">
+        <span class="needle-line needle-line-one"></span>
+        <span class="needle-line needle-line-two"></span>
+        <span class="needle-star needle-star-one">✦</span>
+        <span class="needle-star needle-star-two">✧</span>
+      </div>
+    </section>
+
+    <section class="setup-panel" aria-labelledby="setup-title">
+      <div class="setup-progress" aria-label="Setup step 1 of 2">
+        <span class="progress-step active">1</span>
+        <span class="progress-line"></span>
+        <span class="progress-step">2</span>
+      </div>
+
+      <div class="setup-heading">
+        <p>WELCOME</p>
+        <h2 id="setup-title">Make your profile</h2>
+        <span>Choose the name people will see in the shop.</span>
+      </div>
+
+      <form class="nickname-form" id="nickname-form">
+        <label for="nickname">Nickname</label>
+        <input
+          class="nickname-input"
+          id="nickname"
+          name="nickname"
+          type="text"
+          maxlength="24"
+          autocomplete="nickname"
+          placeholder="Enter a nickname"
+          required
+        >
+        <button class="primary-button" type="submit">Save nickname</button>
+        <p class="save-message" id="save-message" role="status" aria-live="polite"></p>
+      </form>
+
+      <div class="setup-divider"><span>THEN</span></div>
+
+      <nav class="setup-actions" aria-label="Profile setup actions">
+        <a class="secondary-button" href="avatars.html">
+          <span>Choose your avatar</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a class="text-button" href="main.html">Continue to the shop</a>
+      </nav>
+    </section>
+  </main>
   <script src="../javascript/front.js" defer></script>
 </body>
 </html>
